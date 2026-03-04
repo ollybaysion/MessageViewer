@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+messageviewer:
+  buffer:
+    max-capacity: 100000
+
+  ratelimit:
+    flush-interval-ms: 200
+    max-batch-size: 50
+
+  stats:
+    broadcast-interval-ms: 2000
+
+  source:
+    demo:
+      enabled: true
+      interval-ms: 100
+    kafka:
+      enabled: false
+      topics: messages
+      group-id: message-viewer
+    file:
+      enabled: false
+      directory: ./data
+      pattern: "*.dat"
